@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurir Langit: Paket Terakhir — flight game antar paket kepulauan</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #141021; height: 100%; overflow: hidden; }
+  #wrap { display: flex; align-items: center; justify-content: center; height: 100%; }
+  canvas { display: block; width: min(100vw, calc(100vh * 1280 / 480)); height: auto; background: #2b3a67; box-shadow: 0 0 40px rgba(0,0,0,.6); touch-action: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="480"></canvas></div>
+<script src="src/world.js"></script>
+<script src="src/plane.js"></script>
+<script src="src/rings.js"></script>
+<script src="src/hazards.js"></script>
+<script src="src/routes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+<script src="src/shots.js"></script>
+</body>
+</html>
