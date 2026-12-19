@@ -52,12 +52,16 @@ KL.neutralizeInput = function neutralizeInput() {
 KL.stageHeroShot = function stageHeroShot(state) {
   KL.startRoute(state, 0);
   KL.runAutopilotTicks(state, 2400, function (s) {
-    return s.packagesDelivered >= 1 && s.plane.z >= 396;
+    return s.packagesDelivered >= 1 && s.plane.z >= 330;
   });
-  // A gentle bank toward the next ring keeps the pose dynamic.
+  // A gentle bank toward the next ring keeps the pose dynamic. Stopping
+  // farther out keeps ring 2 whole above the nose, clear of the fuselage.
   KL.input.right = true;
-  for (let i = 0; i < 7; i += 1) KL.updateGame(state, 1 / 30);
+  for (let i = 0; i < 5; i += 1) KL.updateGame(state, 1 / 30);
   KL.neutralizeInput();
+  // One clean floater only: the ring-1 delivery floater is still alive at
+  // this earlier stop, so clear before pushing the staged line.
+  state.floaters = [];
   KL.pushFloater(state, "PAKET TERKIRIM! +500  KOMBO x2", "#ffe27a");
   state.banner = null;
 };
@@ -113,21 +117,24 @@ KL.stageLandingShot = function stageLandingShot(state) {
   KL.runAutopilotTicks(state, 6000, function (s) {
     return s.packagesDelivered >= s.route.rings;
   });
+  // Final approach, not the results panel: runway + PAPI lights dead ahead,
+  // gear down, plane aligned on the glide slope, HUD fully readable.
   const landing = state.landing;
-  state.plane.z = landing.runwayZ - 300;
-  state.plane.x = landing.runwayX + 6;
-  state.plane.y = 15;
-  state.plane.speed = 102;
-  state.plane.throttle = 0.34;
+  state.plane.z = landing.runwayZ - 400;
+  state.plane.x = landing.runwayX + 3;
+  state.plane.y = 19;
+  state.plane.speed = 101;
+  state.plane.throttle = 0.36;
   state.plane.heading = 89;
-  state.plane.bank = 0.06;
+  state.plane.bank = 0.03;
+  state.plane.pitch = -0.08;
   state.hull = Math.max(state.hull, 82);
-  state.fuel = Math.max(state.fuel, 34);
-  KL.dropParachutePackage(state);
-  for (let i = 0; i < 26; i += 1) KL.updateGame(state, 1 / 30);
-  state.plane.z = landing.runwayZ - 265;
-  state.plane.y = 12;
-  KL.completeRouteLanding(state);
+  state.fuel = Math.max(state.fuel, 40);
+  // No staged floater: the HUD's own landing guidance (runway distance +
+  // glide callout) already labels the approach without overlapping text.
+  state.floaters = [];
+  state.banner = null;
+  KL.updateLandingApproach(state, 1 / 30);
   KL.neutralizeInput();
 };
 
